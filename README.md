@@ -28,3 +28,23 @@ Changes to the original mod:
 - Made Burners from this mod usable for Create boilers (1.20.1 version)
 - Made Blaze Burners usable for Boiler from this mod (1.20.1 version)
 - Some bug fixes
+
+## TFC Reborn Modifications
+
+This repository is a modified fork of Anvilcraft's Create: Steam Powered,
+maintained as part of the TFC Reborn project.
+
+Modifications for TFC Reborn began in 2026.
+
+For a complete history of changes, see the Git commit history.
+
+## License
+
+This project is licensed under the GNU General Public License
+version 3 or later (GPL-3.0-or-later).
+
+Original copyright:
+- Copyright (c) 2021 TeamMoeg
+- Copyright (c) 2026 Anvilcraft
+
+See the LICENSE file for the full license terms.
