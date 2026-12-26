@@ -21,11 +21,13 @@ import org.apache.logging.log4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod("steampowered")
-public class SteamPowered {
+public class SteamPowered
+{
 
     public static final String MODID = "steampowered";
 
-    public static ResourceLocation rl(String path) {
+    public static ResourceLocation rl(String path)
+    {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 
@@ -34,7 +36,8 @@ public class SteamPowered {
     // Directly reference a log4j logger.
     private static final Logger LOGGER = LogManager.getLogger();
 
-    public SteamPowered() {
+    public SteamPowered()
+    {
         IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
         REGISTRATE.registerEventListeners(eventBus);
 
@@ -58,11 +61,13 @@ public class SteamPowered {
         PacketHandler.register();
     }
 
-    private void setup(final FMLCommonSetupEvent event) {
+    private void setup(final FMLCommonSetupEvent event)
+    {
         // some preinit code
     }
 
-    private void doClientStuff(final FMLClientSetupEvent event) {
+    private void doClientStuff(final FMLClientSetupEvent event)
+    {
         // do something that can only be done on the client
     }
 }

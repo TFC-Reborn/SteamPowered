@@ -6,13 +6,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SteamFlywheelTileEntity extends OldFlywheelBlockEntity {
+public class SteamFlywheelTileEntity extends OldFlywheelBlockEntity
+{
 
-    public SteamFlywheelTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public SteamFlywheelTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
+    {
         super(type, pos, state);
     }
 
-    public void lazyTick() {
+    public void lazyTick()
+    {
         super.lazyTick();
         var state = getBlockState();
 
@@ -31,7 +34,8 @@ public class SteamFlywheelTileEntity extends OldFlywheelBlockEntity {
         clearState();
     }
 
-    public void clearState() {
+    public void clearState()
+    {
         setRotation(0.0F, 0.0F);
         SteamFlywheelBlock.setConnection(this.level, worldPosition, getBlockState(), null);
     }

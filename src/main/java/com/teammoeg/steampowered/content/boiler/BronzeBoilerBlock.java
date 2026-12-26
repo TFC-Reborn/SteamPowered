@@ -5,23 +5,28 @@ import com.teammoeg.steampowered.SPConfig;
 import com.teammoeg.steampowered.registrate.SPBlockEntities;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public class BronzeBoilerBlock extends BoilerBlock implements IBE<BronzeBoilerBlockEntity> {
-    public BronzeBoilerBlock(Properties properties) {
+public class BronzeBoilerBlock extends BoilerBlock implements IBE<BronzeBoilerBlockEntity>
+{
+    public BronzeBoilerBlock(Properties properties)
+    {
         super(properties);
     }
 
-	@Override
-	public int getHuConsume() {
-		return SPConfig.COMMON.bronzeBoilerHU.get();
-	}
+    @Override
+    public int getHuConsume()
+    {
+        return SPConfig.COMMON.bronzeBoilerHU.get();
+    }
 
     @Override
-    public Class<BronzeBoilerBlockEntity> getBlockEntityClass() {
+    public Class<BronzeBoilerBlockEntity> getBlockEntityClass()
+    {
         return BronzeBoilerBlockEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends BronzeBoilerBlockEntity> getBlockEntityType() {
+    public BlockEntityType<? extends BronzeBoilerBlockEntity> getBlockEntityType()
+    {
         return SPBlockEntities.BRONZE_BOILER.get();
     }
 }

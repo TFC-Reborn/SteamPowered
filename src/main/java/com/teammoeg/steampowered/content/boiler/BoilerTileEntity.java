@@ -9,6 +9,7 @@ import com.teammoeg.steampowered.client.Particles;
 import com.teammoeg.steampowered.content.burner.BurnerBlock;
 import com.teammoeg.steampowered.content.burner.IHeatReceiver;
 import com.teammoeg.steampowered.registrate.SPFluids;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -26,45 +27,52 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 import net.minecraftforge.fluids.capability.templates.FluidTank;
 
-import java.util.List;
-
-public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeatReceiver, IHaveGoggleInformation {
-    FluidTank input = new FluidTank(10000,s->s.getFluid() == Fluids.WATER);
+public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeatReceiver, IHaveGoggleInformation
+{
+    FluidTank input = new FluidTank(10000, s -> s.getFluid() == Fluids.WATER);
     public FluidTank output = new FluidTank(10000);
-    private IFluidHandler ft = new IFluidHandler() {
+    private IFluidHandler ft = new IFluidHandler()
+    {
         @Override
-        public int getTanks() {
+        public int getTanks()
+        {
             return 2;
         }
 
         @Override
-        public FluidStack getFluidInTank(int tank) {
-            switch (tank) {
-                case 0:
+        public FluidStack getFluidInTank(int tank)
+        {
+            switch (tank)
+            {
+                case 0 :
                     return input.getFluid();
-                case 1:
+                case 1 :
                     return output.getFluid();
-                default:
+                default :
                     return null;
             }
         }
 
         @Override
-        public int getTankCapacity(int tank) {
+        public int getTankCapacity(int tank)
+        {
             return 10000;
         }
 
         @Override
-        public boolean isFluidValid(int tank, FluidStack stack) {
+        public boolean isFluidValid(int tank, FluidStack stack)
+        {
             if (tank == 0 && stack.getFluid() == Fluids.WATER)
                 return true;
             return false;
         }
 
         @Override
-        public int fill(FluidStack resource, FluidAction action) {
-            int filled=input.fill(resource, action);
-            if(filled>0&&action==FluidAction.EXECUTE) {
+        public int fill(FluidStack resource, FluidAction action)
+        {
+            int filled = input.fill(resource, action);
+            if (filled > 0 && action == FluidAction.EXECUTE)
+            {
                 setChanged();
                 level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
             }
@@ -72,9 +80,11 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
         }
 
         @Override
-        public FluidStack drain(FluidStack resource, FluidAction action) {
-            FluidStack drained=output.drain(resource, action);
-            if(!drained.isEmpty()&&action==FluidAction.EXECUTE){
+        public FluidStack drain(FluidStack resource, FluidAction action)
+        {
+            FluidStack drained = output.drain(resource, action);
+            if (!drained.isEmpty() && action == FluidAction.EXECUTE)
+            {
                 setChanged();
                 level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
             }
@@ -82,9 +92,11 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
         }
 
         @Override
-        public FluidStack drain(int maxDrain, FluidAction action) {
-            FluidStack drained=output.drain(maxDrain, action);
-            if(!drained.isEmpty()&&action==FluidAction.EXECUTE){
+        public FluidStack drain(int maxDrain, FluidAction action)
+        {
+            FluidStack drained = output.drain(maxDrain, action);
+            if (!drained.isEmpty() && action == FluidAction.EXECUTE)
+            {
                 setChanged();
                 level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
             }
@@ -95,12 +107,14 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
     int lastheat;
     private LazyOptional<IFluidHandler> holder = LazyOptional.of(() -> ft);
 
-    public BoilerTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public BoilerTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
+    {
         super(type, pos, state);
     }
 
     @Override
-    public void write(CompoundTag nbt, boolean clientPacket) {
+    public void write(CompoundTag nbt, boolean clientPacket)
+    {
         nbt.put("in", input.writeToNBT(new CompoundTag()));
         nbt.put("out", output.writeToNBT(new CompoundTag()));
         nbt.putInt("hu", heatreceived);
@@ -109,76 +123,83 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
     }
 
     @Override
-    public void read(CompoundTag nbt, boolean clientPacket) {
+    public void read(CompoundTag nbt, boolean clientPacket)
+    {
         input.readFromNBT(nbt.getCompound("in"));
         output.readFromNBT(nbt.getCompound("out"));
         heatreceived = nbt.getInt("hu");
-        lastheat=nbt.getInt("lasthu");
+        lastheat = nbt.getInt("lasthu");
         super.read(nbt, clientPacket);
     }
 
-//    @Override
-//    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-//        CompoundTag nbt = new CompoundTag();
-//        this.writeCustomNBT(nbt);
-//        return ClientboundBlockEntityDataPacket.create(this);
-//    }
-//
-//    @Override
-//    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-//        this.readCustomNBT(pkt.getTag());
-//    }
-//
-//    @Override
-//    public CompoundTag getUpdateTag() {
-//        CompoundTag nbt = super.getUpdateTag();
-//        writeCustomNBT(nbt);
-//        return nbt;
-//    }
+    // @Override
+    // public ClientboundBlockEntityDataPacket getUpdatePacket() {
+    // CompoundTag nbt = new CompoundTag();
+    // this.writeCustomNBT(nbt);
+    // return ClientboundBlockEntityDataPacket.create(this);
+    // }
+    //
+    // @Override
+    // public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket
+    // pkt) {
+    // this.readCustomNBT(pkt.getTag());
+    // }
+    //
+    // @Override
+    // public CompoundTag getUpdateTag() {
+    // CompoundTag nbt = super.getUpdateTag();
+    // writeCustomNBT(nbt);
+    // return nbt;
+    // }
 
     @Override
-    public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+    public void addBehaviours(List<BlockEntityBehaviour> behaviours)
+    {
 
     }
 
     @Override
-    public void tick() {
+    public void tick()
+    {
 
         if (this.level == null)
             return;
-        if (!this.level.isClientSide) {
+        if (!this.level.isClientSide)
+        {
             getHeatFromHeater();
             lastheat = heatreceived;
-            if (heatreceived != 0) {
+            if (heatreceived != 0)
+            {
                 int consume = Math.min(getHUPerTick(), heatreceived);
                 heatreceived = 0;
                 double waterconsume = (SPConfig.COMMON.steamPerWater.get() * 10);
-                consume = Math.min((int) (this.input.drain((int) Math.ceil(consume / waterconsume), FluidAction.EXECUTE)
-                        .getAmount() * waterconsume), consume);
-                this.output.fill(new FluidStack(SPFluids.STEAM.get(), consume / 10),
-                        FluidAction.EXECUTE);
-                if(consume>0) {
+                consume = Math.min((int) (this.input.drain((int) Math.ceil(consume / waterconsume), FluidAction.EXECUTE).getAmount() * waterconsume), consume);
+                this.output.fill(new FluidStack(SPFluids.STEAM.get(), consume / 10), FluidAction.EXECUTE);
+                if (consume > 0)
+                {
                     this.setChanged();
                     this.level.sendBlockUpdated(this.getBlockPos(), this.getBlockState(), this.getBlockState(), 3);
                 }
             }
 
-        } else {
-            if (output.getFluidAmount() >= output.getCapacity() && lastheat != 0) {// steam leaking
+        } else
+        {
+            if (output.getFluidAmount() >= output.getCapacity() && lastheat != 0)
+            {// steam leaking
                 particleInterval++;
-                if (particleInterval >= 20) {
+                if (particleInterval >= 20)
+                {
                     particleInterval = 0;
                     double d0 = this.worldPosition.getX();
                     double d1 = this.worldPosition.getY() + 1;
                     double d2 = this.worldPosition.getZ();
                     // if(p_180655_4_.nextDouble()<0.5D) {
 
-                    this.level.playLocalSound(d0, d1, d2, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25F,
-                            0.25F, false);
+                    this.level.playLocalSound(d0, d1, d2, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25F, 0.25F, false);
 
-                    for(int i=0;i<this.level.random.nextInt(3)+1;i++)
-                        this.level.addParticle(Particles.STEAM.get(), d0 + this.level.random.nextFloat(), d1,
-                                d2 + this.level.random.nextFloat(), 0.0D, 0.0D, 0.0D);
+                    for (int i = 0; i < this.level.random.nextInt(3) + 1; i++)
+                        this.level.addParticle(Particles.STEAM.get(), d0 + this.level.random.nextFloat(), d1, d2 + this.level.random.nextFloat(), 0.0D, 0.0D,
+                                0.0D);
                     // }
                 }
             } else
@@ -189,22 +210,27 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
     private int particleInterval = 0;
 
     @Override
-    public void commitHeat(float value) {
+    public void commitHeat(float value)
+    {
         heatreceived = (int) value;
 
     }
 
-    protected void getHeatFromHeater() {
+    protected void getHeatFromHeater()
+    {
         BlockPos below = this.getBlockPos().below();
         BlockState belowState = this.level.getBlockState(below);
-        if (belowState.getBlock() instanceof BurnerBlock) return;
+        if (belowState.getBlock() instanceof BurnerBlock)
+            return;
         float heat = BoilerHeater.findHeat(this.level, below, belowState);
-        if (heat > 0) {
+        if (heat > 0)
+        {
             commitHeat(Math.max(heat, 3f) * getHUPerTick() * 0.75f);
         }
     }
 
-    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking)
+    {
         this.containedFluidTooltip(tooltip, isPlayerSneaking, LazyOptional.of(() -> input));
         this.containedFluidTooltip(tooltip, isPlayerSneaking, LazyOptional.of(() -> output));
         return true;
@@ -213,14 +239,17 @@ public abstract class BoilerTileEntity extends SmartBlockEntity implements IHeat
     protected abstract int getHUPerTick();
 
     @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
-        if (!this.holder.isPresent()) {
+    public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side)
+    {
+        if (!this.holder.isPresent())
+        {
             this.refreshCapability();
         }
         return cap == ForgeCapabilities.FLUID_HANDLER ? holder.cast() : super.getCapability(cap, side);
     }
 
-    private void refreshCapability() {
+    private void refreshCapability()
+    {
         LazyOptional<IFluidHandler> oldCap = this.holder;
         this.holder = LazyOptional.of(() -> {
             return this.ft;

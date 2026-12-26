@@ -9,15 +9,19 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
-public class ClientUtils {
-    public static Minecraft mc() {
+public class ClientUtils
+{
+    public static Minecraft mc()
+    {
         return Minecraft.getInstance();
     }
 
-    public static Level getClientWorld() {
+    public static Level getClientWorld()
+    {
         return mc().level;
     }
-    public static boolean hasGoggles() {
-    	return AllItems.GOGGLES.isIn(mc().player.getItemBySlot(EquipmentSlot.HEAD));
+    public static boolean hasGoggles()
+    {
+        return AllItems.GOGGLES.isIn(mc().player.getItemBySlot(EquipmentSlot.HEAD));
     }
 }

@@ -5,23 +5,28 @@ import com.teammoeg.steampowered.SPConfig;
 import com.teammoeg.steampowered.registrate.SPBlockEntities;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public class CastIronBoilerBlock extends BoilerBlock implements IBE<CastIronBoilerBlockEntity> {
-    public CastIronBoilerBlock(Properties properties) {
+public class CastIronBoilerBlock extends BoilerBlock implements IBE<CastIronBoilerBlockEntity>
+{
+    public CastIronBoilerBlock(Properties properties)
+    {
         super(properties);
     }
 
-	@Override
-	public int getHuConsume() {
-		return SPConfig.COMMON.castIronBoilerHU.get();
-	}
+    @Override
+    public int getHuConsume()
+    {
+        return SPConfig.COMMON.castIronBoilerHU.get();
+    }
 
     @Override
-    public Class<CastIronBoilerBlockEntity> getBlockEntityClass() {
+    public Class<CastIronBoilerBlockEntity> getBlockEntityClass()
+    {
         return CastIronBoilerBlockEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends CastIronBoilerBlockEntity> getBlockEntityType() {
+    public BlockEntityType<? extends CastIronBoilerBlockEntity> getBlockEntityType()
+    {
         return SPBlockEntities.CAST_IRON_BOILER.get();
     }
 }

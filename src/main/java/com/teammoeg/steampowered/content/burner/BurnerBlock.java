@@ -3,6 +3,7 @@ package com.teammoeg.steampowered.content.burner;
 import com.simibubi.create.foundation.item.TooltipHelper;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.teammoeg.steampowered.client.ClientUtils;
+import java.util.List;
 import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -37,27 +38,31 @@ import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 
-import java.util.List;
-
-public abstract class BurnerBlock extends Block {
+public abstract class BurnerBlock extends Block
+{
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty REDSTONE_LOCKED = BooleanProperty.create("redstone_locked");
-    public BurnerBlock(Properties props) {
-        super(props.lightLevel(s->s.getValue(LIT)?10:0));
+    public BurnerBlock(Properties props)
+    {
+        super(props.lightLevel(s -> s.getValue(LIT) ? 10 : 0));
     }
 
     @Override
-	public void animateTick(BlockState bs, Level w, BlockPos bp, RandomSource r) {
-		super.animateTick(bs, w, bp, r);
-        if (bs.getValue(BurnerBlock.LIT)) {
+    public void animateTick(BlockState bs, Level w, BlockPos bp, RandomSource r)
+    {
+        super.animateTick(bs, w, bp, r);
+        if (bs.getValue(BurnerBlock.LIT))
+        {
             double d0 = bp.getX() + 0.5D;
             double d1 = bp.getY();
             double d2 = bp.getZ() + 0.5D;
-            if (r.nextDouble() < 0.2D) {
+            if (r.nextDouble() < 0.2D)
+            {
                 w.playLocalSound(d0, d1, d2, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
             }
-            if (r.nextDouble() < 0.5D) {
+            if (r.nextDouble() < 0.5D)
+            {
                 Direction direction = bs.getValue(BurnerBlock.FACING);
                 Direction.Axis direction$axis = direction.getAxis();
                 double d4 = w.getRandom().nextDouble() * 0.6D - 0.3D;
@@ -68,64 +73,78 @@ public abstract class BurnerBlock extends Block {
                 w.addParticle(ParticleTypes.FLAME, d0 + d5, d1 + d6, d2 + d7, 0.0D, 0.0D, 0.0D);
             }
         }
-	}
-
-	@Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getClickedFace();
-        return this.defaultBlockState().setValue(FACING, facing.getAxis().isVertical() ? context.getHorizontalDirection().getOpposite() : facing).setValue(LIT, Boolean.valueOf(false)).setValue(REDSTONE_LOCKED,false);
     }
 
     @Override
-    public void stepOn(Level pLevel, BlockPos pPos, BlockState pState, Entity pEntity) {
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
+        Direction facing = context.getClickedFace();
+        return this.defaultBlockState().setValue(FACING, facing.getAxis().isVertical() ? context.getHorizontalDirection().getOpposite() : facing)
+                .setValue(LIT, Boolean.valueOf(false)).setValue(REDSTONE_LOCKED, false);
+    }
+
+    @Override
+    public void stepOn(Level pLevel, BlockPos pPos, BlockState pState, Entity pEntity)
+    {
         if (pState.getValue(LIT))
             if (pEntity instanceof LivingEntity)
                 pEntity.hurt(pLevel.damageSources().hotFloor(), 2);
     }
 
-    public abstract int getHuProduce() ;
+    public abstract int getHuProduce();
     public abstract double getEfficiency();
-    public String getEfficiencyString() {
-    	return ((int)(this.getEfficiency()*1000))/10F+"%";
+    public String getEfficiencyString()
+    {
+        return ((int) (this.getEfficiency() * 1000)) / 10F + "%";
     }
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         super.createBlockStateDefinition(builder.add(LIT).add(FACING).add(REDSTONE_LOCKED));
     }
 
     @Override
-	public void appendHoverText(ItemStack i, BlockGetter w, List<Component> t,
-			TooltipFlag f) {
-    	
-    	if(Screen.hasShiftDown()) {
-    		t.add(Component.translatable("tooltip.steampowered.burner.brief").withStyle(ChatFormatting.GOLD));
-    		if(ClientUtils.hasGoggles()) {
-    			t.add(Component.translatable("tooltip.steampowered.burner.efficiency",getEfficiencyString()).withStyle(ChatFormatting.RED));
-    			t.add(Component.translatable("tooltip.steampowered.burner.huproduce",this.getHuProduce()).withStyle(ChatFormatting.GOLD));
-    			t.add(Component.translatable("tooltip.steampowered.burner.danger").withStyle(ChatFormatting.RED));
-    		}
-    	}else {
-    		t.add(TooltipHelper.holdShift(FontHelper.Palette.GRAY,false));
-    	}
-    	if(Screen.hasControlDown()) {
-    		t.add(Component.translatable("tooltip.steampowered.burner.redstone").withStyle(ChatFormatting.RED));
-    	}else {
-    		t.add(CreateLang.translate("tooltip.holdForControls", CreateLang.translate("tooltip.keyCtrl")
-			.style(ChatFormatting.GRAY))
-			.style(ChatFormatting.DARK_GRAY).component());
-    	}
-		super.appendHoverText(i,w,t,f);
-	}
+    public void appendHoverText(ItemStack i, BlockGetter w, List<Component> t, TooltipFlag f)
+    {
 
-	@Override
-    public InteractionResult use(BlockState bs, Level w, BlockPos bp, Player pe, InteractionHand h, BlockHitResult br) {
-        if (pe.getItemInHand(h).isEmpty()) {
+        if (Screen.hasShiftDown())
+        {
+            t.add(Component.translatable("tooltip.steampowered.burner.brief").withStyle(ChatFormatting.GOLD));
+            if (ClientUtils.hasGoggles())
+            {
+                t.add(Component.translatable("tooltip.steampowered.burner.efficiency", getEfficiencyString()).withStyle(ChatFormatting.RED));
+                t.add(Component.translatable("tooltip.steampowered.burner.huproduce", this.getHuProduce()).withStyle(ChatFormatting.GOLD));
+                t.add(Component.translatable("tooltip.steampowered.burner.danger").withStyle(ChatFormatting.RED));
+            }
+        } else
+        {
+            t.add(TooltipHelper.holdShift(FontHelper.Palette.GRAY, false));
+        }
+        if (Screen.hasControlDown())
+        {
+            t.add(Component.translatable("tooltip.steampowered.burner.redstone").withStyle(ChatFormatting.RED));
+        } else
+        {
+            t.add(CreateLang.translate("tooltip.holdForControls", CreateLang.translate("tooltip.keyCtrl").style(ChatFormatting.GRAY))
+                    .style(ChatFormatting.DARK_GRAY).component());
+        }
+        super.appendHoverText(i, w, t, f);
+    }
+
+    @Override
+    public InteractionResult use(BlockState bs, Level w, BlockPos bp, Player pe, InteractionHand h, BlockHitResult br)
+    {
+        if (pe.getItemInHand(h).isEmpty())
+        {
             IItemHandler cap = w.getBlockEntity(bp).getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().get();
             ItemStack is = cap.getStackInSlot(0);
-            if (!is.isEmpty()) {
+            if (!is.isEmpty())
+            {
                 pe.setItemInHand(h, cap.extractItem(0, is.getCount(), false));
                 return InteractionResult.SUCCESS;
             }
-        } else if (ForgeHooks.getBurnTime(pe.getItemInHand(h), RecipeType.BLASTING) != 0 && pe.getItemInHand(h).getCraftingRemainingItem().isEmpty() && !pe.getItemInHand(h).is(Items.LAVA_BUCKET)) {
+        } else if (ForgeHooks.getBurnTime(pe.getItemInHand(h), RecipeType.BLASTING) != 0 && pe.getItemInHand(h).getCraftingRemainingItem().isEmpty()
+                && !pe.getItemInHand(h).is(Items.LAVA_BUCKET))
+        {
             IItemHandler cap = w.getBlockEntity(bp).getCapability(ForgeCapabilities.ITEM_HANDLER).resolve().get();
             pe.setItemInHand(h, cap.insertItem(0, pe.getItemInHand(h), false));
             return InteractionResult.SUCCESS;
@@ -133,13 +152,18 @@ public abstract class BurnerBlock extends Block {
         return InteractionResult.PASS;
     }
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean flag) {
-        if (!world.isClientSide) {
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean flag)
+    {
+        if (!world.isClientSide)
+        {
             boolean isLocked = state.getValue(REDSTONE_LOCKED);
-            if (isLocked != world.hasNeighborSignal(pos)) {
-                if (isLocked) {
+            if (isLocked != world.hasNeighborSignal(pos))
+            {
+                if (isLocked)
+                {
                     world.scheduleTick(pos, this, 4);
-                } else {
+                } else
+                {
                     world.setBlock(pos, state.cycle(REDSTONE_LOCKED), 2);
                 }
             }
@@ -148,8 +172,10 @@ public abstract class BurnerBlock extends Block {
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel serverworld, BlockPos pos, RandomSource random) {
-        if (state.getValue(REDSTONE_LOCKED) && !serverworld.hasNeighborSignal(pos)) {
+    public void tick(BlockState state, ServerLevel serverworld, BlockPos pos, RandomSource random)
+    {
+        if (state.getValue(REDSTONE_LOCKED) && !serverworld.hasNeighborSignal(pos))
+        {
             serverworld.setBlock(pos, state.cycle(REDSTONE_LOCKED), 2);
         }
     }

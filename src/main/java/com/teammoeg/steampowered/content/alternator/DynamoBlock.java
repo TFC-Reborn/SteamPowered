@@ -6,6 +6,7 @@ import com.simibubi.create.foundation.item.TooltipHelper;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.teammoeg.steampowered.block.SPShapes;
 import com.teammoeg.steampowered.registrate.SPBlockEntities;
+import java.util.List;
 import net.createmod.catnip.lang.FontHelper;
 import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.ChatFormatting;
@@ -30,111 +31,127 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.List;
-
 /**
  * Adapted from: Create: Crafts & Additions
+ *
  * @author MRH0
  * @author yuesha-yc
  */
-public class DynamoBlock extends DirectionalKineticBlock implements IBE<DynamoBlockEntity> {
+public class DynamoBlock extends DirectionalKineticBlock implements IBE<DynamoBlockEntity>
+{
 
     public static final BooleanProperty REDSTONE_LOCKED = BooleanProperty.create("redstone_locked");
-    public static final VoxelShaper DYNAMO_SHAPE = SPShapes
-            .shape(2, 0, 1, 14, 4, 16)
-            .add(3, 3, 2, 13, 15, 13)
-            .add(0,0, 13, 16,16, 16)
-            .forDirectional();
+    public static final VoxelShaper DYNAMO_SHAPE = SPShapes.shape(2, 0, 1, 14, 4, 16).add(3, 3, 2, 13, 15, 13).add(0, 0, 13, 16, 16, 16).forDirectional();
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    {
         return DYNAMO_SHAPE.get(state.getValue(FACING).getOpposite());
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
         Direction preferred = getPreferredFacing(context);
-        if ((context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) || preferred == null) {
+        if ((context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) || preferred == null)
+        {
             return super.getStateForPlacement(context).setValue(REDSTONE_LOCKED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
         }
-        return defaultBlockState().setValue(FACING, preferred.getOpposite()).setValue(REDSTONE_LOCKED, context.getLevel().hasNeighborSignal(context.getClickedPos()));
+        return defaultBlockState().setValue(FACING, preferred.getOpposite()).setValue(REDSTONE_LOCKED,
+                context.getLevel().hasNeighborSignal(context.getClickedPos()));
     }
 
-    public DynamoBlock(Properties properties) {
+    public DynamoBlock(Properties properties)
+    {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(REDSTONE_LOCKED, false));
     }
 
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         super.createBlockStateDefinition(builder.add(REDSTONE_LOCKED));
     }
 
     @Override
-    public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face) {
+    public boolean hasShaftTowards(LevelReader world, BlockPos pos, BlockState state, Direction face)
+    {
         return face == state.getValue(FACING).getOpposite();
     }
 
     @Override
-    public Axis getRotationAxis(BlockState state) {
-        return state.getValue(FACING)
-                .getAxis();
+    public Axis getRotationAxis(BlockState state)
+    {
+        return state.getValue(FACING).getAxis();
     }
 
     @Override
-    public Class<DynamoBlockEntity> getBlockEntityClass() {
+    public Class<DynamoBlockEntity> getBlockEntityClass()
+    {
         return DynamoBlockEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends DynamoBlockEntity> getBlockEntityType() {
+    public BlockEntityType<? extends DynamoBlockEntity> getBlockEntityType()
+    {
         return SPBlockEntities.DYNAMO.get();
     }
 
     @Override
-    public SpeedLevel getMinimumRequiredSpeedLevel() {
+    public SpeedLevel getMinimumRequiredSpeedLevel()
+    {
         return SpeedLevel.MEDIUM;
     }
 
-   /* @Override
-    public void fillItemCategory(ItemGroup group, NonNullList<ItemStack> itemStacks) {
-        if (ModList.get().isLoaded("createaddition") && SPConfig.SERVER.disableDynamo.get()) {
-            // removes dynamo from creative tab when CC&A is loaded AND config is set to true
-        } else {
-            super.fillItemCategory(group, itemStacks);
-        }
-    }*/
+    /*
+     * @Override public void fillItemCategory(ItemGroup group,
+     * NonNullList<ItemStack> itemStacks) { if
+     * (ModList.get().isLoaded("createaddition") &&
+     * SPConfig.SERVER.disableDynamo.get()) { // removes dynamo from creative tab
+     * when CC&A is loaded AND config is set to true } else {
+     * super.fillItemCategory(group, itemStacks); } }
+     */
 
-   @Override
-    public void appendHoverText(ItemStack i, BlockGetter w, List<Component> t, TooltipFlag f) {
+    @Override
+    public void appendHoverText(ItemStack i, BlockGetter w, List<Component> t, TooltipFlag f)
+    {
         t.add(Component.translatable("tooltip.steampowered.alternator").withStyle(ChatFormatting.GRAY));
-    	if(Screen.hasShiftDown()) {
-    		t.add(Component.translatable("tooltip.steampowered.alternator.thanks").withStyle(ChatFormatting.GOLD));
-    	}else {
-    		t.add(TooltipHelper.holdShift(FontHelper.Palette.GRAY,false));
-    	}
-    	if(Screen.hasControlDown()) {
-    		t.add(Component.translatable("tooltip.steampowered.alternator.redstone").withStyle(ChatFormatting.RED));
-    	}else {
-    		t.add(CreateLang.translate("tooltip.holdForControls", CreateLang.translate("tooltip.keyCtrl")
-			.style(ChatFormatting.GRAY))
-			.style(ChatFormatting.DARK_GRAY).component());
-    	}
-        /*if (ModList.get().isLoaded("createaddition")) {
-            if (SPConfig.SERVER.disableDynamo.get()) {
-                t.add(new StringTextComponent("Dynamo is disabled in [save]/serverconfig/steampowered-server.toml").withStyle(TextFormatting.RED));
-            }
-        }*/
-        super.appendHoverText(i,w,t,f);
+        if (Screen.hasShiftDown())
+        {
+            t.add(Component.translatable("tooltip.steampowered.alternator.thanks").withStyle(ChatFormatting.GOLD));
+        } else
+        {
+            t.add(TooltipHelper.holdShift(FontHelper.Palette.GRAY, false));
+        }
+        if (Screen.hasControlDown())
+        {
+            t.add(Component.translatable("tooltip.steampowered.alternator.redstone").withStyle(ChatFormatting.RED));
+        } else
+        {
+            t.add(CreateLang.translate("tooltip.holdForControls", CreateLang.translate("tooltip.keyCtrl").style(ChatFormatting.GRAY))
+                    .style(ChatFormatting.DARK_GRAY).component());
+        }
+        /*
+         * if (ModList.get().isLoaded("createaddition")) { if
+         * (SPConfig.SERVER.disableDynamo.get()) { t.add(new
+         * StringTextComponent("Dynamo is disabled in [save]/serverconfig/steampowered-server.toml"
+         * ).withStyle(TextFormatting.RED)); } }
+         */
+        super.appendHoverText(i, w, t, f);
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean flag) {
-        if (!world.isClientSide) {
+    public void neighborChanged(BlockState state, Level world, BlockPos pos, Block block, BlockPos fromPos, boolean flag)
+    {
+        if (!world.isClientSide)
+        {
             boolean isLocked = state.getValue(REDSTONE_LOCKED);
-            if (isLocked != world.hasNeighborSignal(pos)) {
-                if (isLocked) {
+            if (isLocked != world.hasNeighborSignal(pos))
+            {
+                if (isLocked)
+                {
                     world.scheduleTick(pos, this, 4);
-                } else {
+                } else
+                {
                     world.setBlock(pos, state.cycle(REDSTONE_LOCKED), 2);
                 }
             }
@@ -143,8 +160,10 @@ public class DynamoBlock extends DirectionalKineticBlock implements IBE<DynamoBl
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel serverworld, BlockPos pos, RandomSource random) {
-        if (state.getValue(REDSTONE_LOCKED) && !serverworld.hasNeighborSignal(pos)) {
+    public void tick(BlockState state, ServerLevel serverworld, BlockPos pos, RandomSource random)
+    {
+        if (state.getValue(REDSTONE_LOCKED) && !serverworld.hasNeighborSignal(pos))
+        {
             serverworld.setBlock(pos, state.cycle(REDSTONE_LOCKED), 2);
         }
     }

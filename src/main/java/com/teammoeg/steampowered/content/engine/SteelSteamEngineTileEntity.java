@@ -8,38 +8,46 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class SteelSteamEngineTileEntity extends SteamEngineTileEntity {
-    public SteelSteamEngineTileEntity(BlockEntityType<? extends SteamEngineTileEntity> type, BlockPos pos, BlockState state) {
+public class SteelSteamEngineTileEntity extends SteamEngineTileEntity
+{
+    public SteelSteamEngineTileEntity(BlockEntityType<? extends SteamEngineTileEntity> type, BlockPos pos, BlockState state)
+    {
         super(type, pos, state);
     }
 
     @Override
-    public Block getFlywheel() {
+    public Block getFlywheel()
+    {
         return SPBlocks.STEEL_FLYWHEEL.get();
     }
 
     @Override
-    public float getGeneratingCapacity() {
+    public float getGeneratingCapacity()
+    {
         return SPConfig.COMMON.steelFlywheelCapacity.get();
     }
 
     @Override
-    public float getGeneratingSpeed() {
+    public float getGeneratingSpeed()
+    {
         return SPConfig.COMMON.steelFlywheelSpeed.get();
     }
 
     @Override
-    public int getSteamConsumptionPerTick() {
+    public int getSteamConsumptionPerTick()
+    {
         return SPConfig.COMMON.steelFlywheelSteamConsumptionPerTick.get();
     }
 
     @Override
-    public int getSteamStorage() {
+    public int getSteamStorage()
+    {
         return SPConfig.COMMON.steelFlywheelSteamStorage.get();
     }
 
     @Override
-    public double getSuckEfficiency() {
+    public double getSuckEfficiency()
+    {
         return SPConfig.COMMON.steelFlywheelSuckEfficiency.get();
     }
 }

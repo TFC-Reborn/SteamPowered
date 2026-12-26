@@ -3,10 +3,12 @@ buildscript {
         maven { url = 'https://maven.minecraftforge.net' }
         maven { url = 'https://maven.parchmentmc.org' }
         mavenCentral()
+        gradlePluginPortal()
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: "${forgegradle_version}", changing: true
         classpath group: 'org.parchmentmc', name: 'librarian', version: "${librarian_version}"
+        classpath 'com.diffplug.spotless:com.diffplug.spotless.gradle.plugin:8.12.0'
     }
 }
 
@@ -14,6 +16,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'org.parchmentmc.librarian.forgegradle'
 apply plugin: 'maven-publish'
 apply plugin: 'idea'
+apply plugin: 'com.diffplug.spotless'
 apply from: 'https://raw.githubusercontent.com/SizableShrimp/ForgeUpdatesRemapper/main/remapper.gradle'
 group = 'com.teammoeg'
 version = "${minecraft_version}-${mod_version}"
@@ -21,6 +24,19 @@ archivesBaseName = 'steampowered'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 println('Java: ' + System.getProperty('java.version') + ' JVM: ' + System.getProperty('java.vm.version') + ' (' + System.getProperty('java.vendor') + ') Arch: ' + System.getProperty('os.arch'))
+
+// Spotless
+spotless {
+    java {
+        target 'src/main/java/**/*.java'
+        eclipse().configFile('eclipse-formatter.xml')
+
+        importOrder()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
 
 minecraft {
     mappings channel: 'parchment', version: "${parchment_version}-${minecraft_version}"
@@ -71,34 +87,36 @@ minecraft {
 
 repositories {
     mavenLocal()
-    maven { url = "https://maven.createmod.net" }
+    mavenCentral()
+
+    // Create
     maven {
-        // location of the maven that hosts JEI files before January 2023
-        name = "Progwml6's maven"
-        url = "https://dvs1.progwml6.com/files/maven/"
+        name = "Create Maven"
+        url = "https://maven.createmod.net"
     }
+
+    // JEI
     maven {
-        // location of the maven that hosts JEI files since January 2023
-        name = "Jared's maven"
+        name = "Jared's Maven"
         url = "https://maven.blamejared.com/"
     }
+
+    // JEI fallback
     maven {
-        // location of a maven mirror for JEI files, as a fallback
         name = "ModMaven"
         url = "https://modmaven.dev"
     }
+
+    // Create, Registrate, and Flywheel
     maven {
-        //location of the maven for mixed mappings, create, registrate, and flywheel
-        name = "tterrag maven"
+        name = "tterrag Maven"
         url = "https://maven.tterrag.com/"
     }
+
+    // CurseForge
     maven {
-        //location of the maven for vazkii's mods
-        name "blamejared"
-        url "https://maven.blamejared.com/"
-    }
-    maven {
-        url "https://www.cursemaven.com"
+        name = "CurseMaven"
+        url = "https://www.cursemaven.com"
         content {
             includeGroup "curse.maven"
         }

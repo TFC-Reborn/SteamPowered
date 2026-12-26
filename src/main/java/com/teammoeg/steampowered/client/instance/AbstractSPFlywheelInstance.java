@@ -1,5 +1,7 @@
 package com.teammoeg.steampowered.client.instance;
 
+import static com.simibubi.create.content.kinetics.base.HorizontalKineticBlock.HORIZONTAL_FACING;
+
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllPartialModels;
@@ -19,18 +21,16 @@ import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import dev.engine_room.flywheel.lib.transform.TransformStack;
 import dev.engine_room.flywheel.lib.visual.SimpleDynamicVisual;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.function.Consumer;
-
-import static com.simibubi.create.content.kinetics.base.HorizontalKineticBlock.HORIZONTAL_FACING;
-
-public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisual<OldFlywheelBlockEntity> implements SimpleDynamicVisual {
+public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisual<OldFlywheelBlockEntity> implements SimpleDynamicVisual
+{
     protected final Direction facing;
     protected final Direction connection;
 
@@ -49,7 +49,8 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
 
     protected float lastAngle = Float.NaN;
 
-    public AbstractSPFlywheelInstance(VisualizationContext modelManager, com.teammoeg.steampowered.oldcreatestuff.OldFlywheelBlockEntity tile, float d) {
+    public AbstractSPFlywheelInstance(VisualizationContext modelManager, com.teammoeg.steampowered.oldcreatestuff.OldFlywheelBlockEntity tile, float d)
+    {
         super(modelManager, tile, d);
 
         facing = blockState.getValue(HORIZONTAL_FACING);
@@ -58,10 +59,13 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
 
         shaft.setup(tile).setPosition(getVisualPosition()).rotateToFace(facing.getClockWise()).setChanged();
 
-        wheel = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(getWheelModel(), facing.getClockWise())).createInstance();//, referenceState, referenceState.getValue(HORIZONTAL_FACING)).createInstance();
+        wheel = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(getWheelModel(), facing.getClockWise())).createInstance();// ,
+                                                                                                                                                  // referenceState,
+                                                                                                                                                  // referenceState.getValue(HORIZONTAL_FACING)).createInstance();
 
         connection = OldFlywheelBlock.getConnection(blockState);
-        if (connection != null) {
+        if (connection != null)
+        {
             connectedLeft = blockState.getValue(OldFlywheelBlock.CONNECTION) == OldFlywheelBlock.ConnectionState.LEFT;
 
             boolean flipAngle = connection.getAxis() == Direction.Axis.X ^ connection.getAxisDirection() == Direction.AxisDirection.NEGATIVE;
@@ -74,35 +78,39 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
             lowerSliding = instancerProvider().instancer(InstanceTypes.TRANSFORMED, Models.partial(getLowerSlidingModel())).createInstance();
 
             connectors = Lists.newArrayList(upperRotating, lowerRotating, upperSliding, lowerSliding);
-        } else {
+        } else
+        {
             connectors = Collections.emptyList();
         }
         animate(tile.angle);
     }
 
-
     @Override
-    public void beginFrame(Context context) {
+    public void beginFrame(Context context)
+    {
 
         float partialTicks = context.partialTick();
 
         float speed = blockEntity.visualSpeed.get(partialTicks) * 3 / 10f;
         float angle = blockEntity.angle + speed * partialTicks;
 
-        if (Math.abs(angle - lastAngle) < 0.001) return;
+        if (Math.abs(angle - lastAngle) < 0.001)
+            return;
 
         animate(angle);
 
         lastAngle = angle;
     }
 
-    private void animate(float angle) {
+    private void animate(float angle)
+    {
         PoseStack ms = new PoseStack();
         PoseTransformStack msr = TransformStack.of(ms);
 
         msr.translate(getVisualPosition());
 
-        if (connection != null) {
+        if (connection != null)
+        {
             float rotation = angle * connectorAngleMult;
 
             ms.pushPose();
@@ -135,30 +143,32 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
             ms.popPose();
         }
 
-        msr.center()
-                .rotate(AngleHelper.rad(angle), Direction.get(Direction.AxisDirection.POSITIVE, rotationAxis()).getAxis())
-                .uncenter();
+        msr.center().rotate(AngleHelper.rad(angle), Direction.get(Direction.AxisDirection.POSITIVE, rotationAxis()).getAxis()).uncenter();
 
         wheel.setTransform(ms);
         wheel.setChanged();
     }
 
     @Override
-    public void update(float ticks) {
+    public void update(float ticks)
+    {
         shaft.setup(blockEntity).setChanged();
     }
 
     @Override
-    public void updateLight(float v) {
+    public void updateLight(float v)
+    {
         relight(pos, shaft, wheel);
 
-        if (connection != null) {
-            relight(this.pos.relative(connection), connectors.stream().map((f) -> (FlatLit)f).iterator());
+        if (connection != null)
+        {
+            relight(this.pos.relative(connection), connectors.stream().map((f) -> (FlatLit) f).iterator());
         }
     }
 
     @Override
-    public void _delete() {
+    public void _delete()
+    {
         shaft.delete();
         wheel.delete();
 
@@ -167,16 +177,19 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
     }
 
     @Override
-    public void collectCrumblingInstances(Consumer<@Nullable Instance> consumer) {
+    public void collectCrumblingInstances(Consumer<@Nullable Instance> consumer)
+    {
 
     }
 
-    protected Instancer<RotatingInstance> shaftModel() {
+    protected Instancer<RotatingInstance> shaftModel()
+    {
         Direction opposite = facing.getOpposite();
         return instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(AllPartialModels.SHAFT_HALF, opposite));
     }
 
-    protected void transformConnector(PoseTransformStack ms, boolean upper, boolean rotating, float angle, boolean flip) {
+    protected void transformConnector(PoseTransformStack ms, boolean upper, boolean rotating, float angle, boolean flip)
+    {
         float shift = upper ? 1 / 4f : -1 / 8f;
         float offset = 1 / 4f;
         float radians = (float) (angle / 180 * Math.PI);
@@ -202,10 +215,9 @@ public abstract class AbstractSPFlywheelInstance extends KineticBlockEntityVisua
             ms.translate(9 / 16f, 0, 0);
     }
 
-    protected void rotateToFacing(PoseTransformStack buffer, Direction facing) {
-        buffer.center()
-                .rotate(AngleHelper.rad(AngleHelper.horizontalAngle(facing)), Direction.UP)
-                .uncenter();
+    protected void rotateToFacing(PoseTransformStack buffer, Direction facing)
+    {
+        buffer.center().rotate(AngleHelper.rad(AngleHelper.horizontalAngle(facing)), Direction.UP).uncenter();
     }
 
     protected abstract PartialModel getWheelModel();

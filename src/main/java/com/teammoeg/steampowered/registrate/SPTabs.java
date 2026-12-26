@@ -11,16 +11,13 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
-public class SPTabs {
-    private static final DeferredRegister<CreativeModeTab> REGISTER =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SteamPowered.MODID);
+public class SPTabs
+{
+    private static final DeferredRegister<CreativeModeTab> REGISTER = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SteamPowered.MODID);
 
     public static final RegistryObject<CreativeModeTab> SP_BASE_TAB = REGISTER.register("base",
-            () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.steampowered.base"))
-                    .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-                    .icon(SPBlocks.STEEL_FLYWHEEL::asStack)
-                    .displayItems((a, b) -> {
+            () -> CreativeModeTab.builder().title(Component.translatable("itemGroup.steampowered.base")).withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
+                    .icon(SPBlocks.STEEL_FLYWHEEL::asStack).displayItems((a, b) -> {
 
                         b.accept(SPBlocks.BRONZE_BOILER);
                         b.accept(SPBlocks.BRONZE_BURNER);
@@ -51,10 +48,10 @@ public class SPTabs {
                         b.accept(SPItems.BRONZE_SHEET);
                         b.accept(SPItems.PRESSURIZED_GAS_CONTAINER);
                         b.accept(SPItems.PRESSURIZED_STEAM_CONTAINER);
-                    })
-                    .build());
+                    }).build());
 
-    public static void register(IEventBus modEventBus) {
+    public static void register(IEventBus modEventBus)
+    {
         REGISTER.register(modEventBus);
     }
 }

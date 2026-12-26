@@ -7,14 +7,17 @@ import dev.engine_room.flywheel.lib.model.Models;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DynamoShaftInstance extends SingleAxisRotatingVisual<DynamoBlockEntity> {
+public class DynamoShaftInstance extends SingleAxisRotatingVisual<DynamoBlockEntity>
+{
 
-	public DynamoShaftInstance(VisualizationContext modelManager, DynamoBlockEntity tile, float d) {
-		super(modelManager, tile, d, Models.partial(SPBlockPartials.DYNAMO_SHAFT, Direction.UP));
-	}
+    public DynamoShaftInstance(VisualizationContext modelManager, DynamoBlockEntity tile, float d)
+    {
+        super(modelManager, tile, d, Models.partial(SPBlockPartials.DYNAMO_SHAFT, Direction.UP));
+    }
 
-	protected static Direction getShaftDirection(BlockState blockState) {
-		return blockState.getValue(DynamoBlock.FACING).getOpposite();
-	}
+    protected static Direction getShaftDirection(BlockState blockState)
+    {
+        return blockState.getValue(DynamoBlock.FACING).getOpposite();
+    }
 
 }

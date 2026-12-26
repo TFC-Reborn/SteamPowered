@@ -9,19 +9,23 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FurnaceEngineTileEntity extends OldEngineBlockEntity {
+public class FurnaceEngineTileEntity extends OldEngineBlockEntity
+{
 
-    public FurnaceEngineTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+    public FurnaceEngineTileEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
+    {
         super(type, pos, state);
     }
 
     @Override
-    public void lazyTick() {
+    public void lazyTick()
+    {
         updateFurnace();
         super.lazyTick();
     }
 
-    public void updateFurnace() {
+    public void updateFurnace()
+    {
         BlockState state = level.getBlockState(OldEngineBlock.getBaseBlockPos(getBlockState(), worldPosition));
         FurnaceEngineInteractions.InteractionHandler handler = FurnaceEngineInteractions.getHandler(state);
         FurnaceEngineInteractions.HeatSource heatSource = handler.getHeatSource(state);
@@ -31,9 +35,7 @@ public class FurnaceEngineTileEntity extends OldEngineBlockEntity {
         float modifier = handler.getSpeedModifier(state);
         boolean active = heatSource.isActive();
         float speed = active ? SPConfig.COMMON.brassFlywheelSpeed.get() * modifier : 0;
-        float capacity =
-                (float) (active ? SPConfig.COMMON.brassFlywheelCapacity.get()
-                        : 0);
+        float capacity = (float) (active ? SPConfig.COMMON.brassFlywheelCapacity.get() : 0);
 
         appliedCapacity = capacity;
         appliedSpeed = speed;
@@ -41,7 +43,8 @@ public class FurnaceEngineTileEntity extends OldEngineBlockEntity {
     }
 
     @Override
-    public void attachWheel() {
+    public void attachWheel()
+    {
         Direction engineFacing = getBlockState().getValue(OldEngineBlock.FACING);
         BlockPos wheelPos = worldPosition.relative(engineFacing, 2);
         BlockState wheelState = level.getBlockState(wheelPos);
@@ -50,13 +53,13 @@ public class FurnaceEngineTileEntity extends OldEngineBlockEntity {
         Direction wheelFacing = wheelState.getValue(OldFlywheelBlock.HORIZONTAL_FACING);
         if (wheelFacing.getAxis() != engineFacing.getClockWise().getAxis())
             return;
-        if (OldFlywheelBlock.isConnected(wheelState)
-                && OldFlywheelBlock.getConnection(wheelState) != engineFacing.getOpposite())
+        if (OldFlywheelBlock.isConnected(wheelState) && OldFlywheelBlock.getConnection(wheelState) != engineFacing.getOpposite())
             return;
         BlockEntity te = level.getBlockEntity(wheelPos);
         if (te.isRemoved())
             return;
-        if (te instanceof OldFlywheelBlockEntity) {
+        if (te instanceof OldFlywheelBlockEntity)
+        {
             if (!OldFlywheelBlock.isConnected(wheelState))
                 OldFlywheelBlock.setConnection(level, te.getBlockPos(), te.getBlockState(), engineFacing.getOpposite());
             poweredWheel = (OldFlywheelBlockEntity) te;

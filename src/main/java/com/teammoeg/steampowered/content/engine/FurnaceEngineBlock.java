@@ -28,31 +28,36 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber
-public class FurnaceEngineBlock extends OldEngineBlock implements IBE<FurnaceEngineTileEntity> {
+public class FurnaceEngineBlock extends OldEngineBlock implements IBE<FurnaceEngineTileEntity>
+{
 
-    public FurnaceEngineBlock(Properties properties) {
+    public FurnaceEngineBlock(Properties properties)
+    {
         super(properties);
     }
 
     @Override
-    protected boolean isValidBaseBlock(BlockState baseBlock, BlockGetter world, BlockPos pos) {
+    protected boolean isValidBaseBlock(BlockState baseBlock, BlockGetter world, BlockPos pos)
+    {
         return FurnaceEngineInteractions.getHandler(baseBlock).getHeatSource(baseBlock).isValid();
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    {
         return AllShapes.FURNACE_ENGINE.get(state.getValue(FACING));
     }
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    public PartialModel getFrameModel() {
+    public PartialModel getFrameModel()
+    {
         return SPBlockPartials.FURNACE_GENERATOR_FRAME;
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos,
-                                boolean isMoving) {
+    public void neighborChanged(BlockState state, Level worldIn, BlockPos pos, Block blockIn, BlockPos fromPos, boolean isMoving)
+    {
         super.neighborChanged(state, worldIn, pos, blockIn, fromPos, isMoving);
         if (worldIn instanceof WrappedLevel)
             return;
@@ -65,7 +70,8 @@ public class FurnaceEngineBlock extends OldEngineBlock implements IBE<FurnaceEng
     }
 
     @SubscribeEvent
-    public static void usingFurnaceEngineOnFurnacePreventsGUI(PlayerInteractEvent.RightClickBlock event) {
+    public static void usingFurnaceEngineOnFurnacePreventsGUI(PlayerInteractEvent.RightClickBlock event)
+    {
         ItemStack item = event.getItemStack();
         if (!(item.getItem() instanceof BlockItem blockItem))
             return;
@@ -79,14 +85,15 @@ public class FurnaceEngineBlock extends OldEngineBlock implements IBE<FurnaceEng
     }
 
     @Override
-    public Class<FurnaceEngineTileEntity> getBlockEntityClass() {
+    public Class<FurnaceEngineTileEntity> getBlockEntityClass()
+    {
         return FurnaceEngineTileEntity.class;
     }
 
     @Override
-    public BlockEntityType<? extends FurnaceEngineTileEntity> getBlockEntityType() {
+    public BlockEntityType<? extends FurnaceEngineTileEntity> getBlockEntityType()
+    {
         return SPBlockEntities.FURNACE_ENGINE.get();
     }
-
 
 }

@@ -5,33 +5,40 @@ import com.teammoeg.steampowered.oldcreatestuff.OldFlywheelBlockEntity;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 
-public class BronzeFlywheelInstance extends AbstractSPFlywheelInstance {
-    public BronzeFlywheelInstance(VisualizationContext modelManager, OldFlywheelBlockEntity tile, float d) {
+public class BronzeFlywheelInstance extends AbstractSPFlywheelInstance
+{
+    public BronzeFlywheelInstance(VisualizationContext modelManager, OldFlywheelBlockEntity tile, float d)
+    {
         super(modelManager, tile, d);
     }
 
     @Override
-    protected PartialModel getWheelModel() {
+    protected PartialModel getWheelModel()
+    {
         return SPBlockPartials.BRONZE_FLYWHEEL;
     }
 
     @Override
-    protected PartialModel getUpperSlidingModel() {
+    protected PartialModel getUpperSlidingModel()
+    {
         return SPBlockPartials.BRONZE_FLYWHEEL_UPPER_SLIDING;
     }
 
     @Override
-    protected PartialModel getLowerSlidingModel() {
+    protected PartialModel getLowerSlidingModel()
+    {
         return SPBlockPartials.BRONZE_FLYWHEEL_LOWER_SLIDING;
     }
 
     @Override
-    protected PartialModel getUpperRotatingModel() {
+    protected PartialModel getUpperRotatingModel()
+    {
         return SPBlockPartials.BRONZE_FLYWHEEL_UPPER_ROTATING;
     }
 
     @Override
-    protected PartialModel getLowerRotatingModel() {
+    protected PartialModel getLowerRotatingModel()
+    {
         return SPBlockPartials.BRONZE_FLYWHEEL_LOWER_ROTATING;
     }
 }

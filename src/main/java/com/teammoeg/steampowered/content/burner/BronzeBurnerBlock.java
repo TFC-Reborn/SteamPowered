@@ -5,28 +5,34 @@ import com.teammoeg.steampowered.SPConfig;
 import com.teammoeg.steampowered.registrate.SPBlockEntities;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public class BronzeBurnerBlock extends BurnerBlock implements IBE<BronzeBurnerBlockEntity> {
-    public BronzeBurnerBlock(Properties properties) {
+public class BronzeBurnerBlock extends BurnerBlock implements IBE<BronzeBurnerBlockEntity>
+{
+    public BronzeBurnerBlock(Properties properties)
+    {
         super(properties);
     }
 
-	@Override
-	public int getHuProduce() {
-		return SPConfig.COMMON.bronzeBurnerHU.get();
-	}
+    @Override
+    public int getHuProduce()
+    {
+        return SPConfig.COMMON.bronzeBurnerHU.get();
+    }
 
-	@Override
-	public double getEfficiency() {
-		return SPConfig.COMMON.bronzeBurnerEfficiency.get();
-	}
+    @Override
+    public double getEfficiency()
+    {
+        return SPConfig.COMMON.bronzeBurnerEfficiency.get();
+    }
 
-	@Override
-	public Class<BronzeBurnerBlockEntity> getBlockEntityClass() {
-		return BronzeBurnerBlockEntity.class;
-	}
+    @Override
+    public Class<BronzeBurnerBlockEntity> getBlockEntityClass()
+    {
+        return BronzeBurnerBlockEntity.class;
+    }
 
-	@Override
-	public BlockEntityType<? extends BronzeBurnerBlockEntity> getBlockEntityType() {
-		return SPBlockEntities.BRONZE_BURNER.get();
-	}
+    @Override
+    public BlockEntityType<? extends BronzeBurnerBlockEntity> getBlockEntityType()
+    {
+        return SPBlockEntities.BRONZE_BURNER.get();
+    }
 }

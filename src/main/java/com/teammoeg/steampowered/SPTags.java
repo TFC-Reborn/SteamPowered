@@ -1,19 +1,22 @@
 package com.teammoeg.steampowered;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
 
-public class SPTags {
+public class SPTags
+{
 
-    public static void init() {
+    public static void init()
+    {
 
     }
 
     public static final TagKey<Fluid> STEAM = forgeTag("steam");
 
-    private static TagKey<Fluid> forgeTag(String name) {
+    private static TagKey<Fluid> forgeTag(String name)
+    {
         return FluidTags.create(ResourceLocation.fromNamespaceAndPath("forge", name));
     }
 

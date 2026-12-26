@@ -6,6 +6,7 @@ import com.teammoeg.steampowered.oldcreatestuff.OldEngineBlock;
 import com.teammoeg.steampowered.registrate.SPFluids;
 import com.teammoeg.steampowered.registrate.SPItems;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -29,66 +30,75 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
-import javax.annotation.Nullable;
-
-public class SteamEngineBlock extends OldEngineBlock {
+public class SteamEngineBlock extends OldEngineBlock
+{
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
 
-    public SteamEngineBlock(Properties builder) {
+    public SteamEngineBlock(Properties builder)
+    {
         super(builder);
         this.registerDefaultState(this.stateDefinition.any().setValue(LIT, false));
     }
 
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public BlockState getStateForPlacement(BlockPlaceContext context)
+    {
         Direction facing = context.getClickedFace();
-        return this.defaultBlockState().setValue(FACING, facing.getAxis().isVertical() ? context.getHorizontalDirection().getOpposite() : facing).setValue(LIT, false);
+        return this.defaultBlockState().setValue(FACING, facing.getAxis().isVertical() ? context.getHorizontalDirection().getOpposite() : facing).setValue(LIT,
+                false);
     }
 
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder)
+    {
         super.createBlockStateDefinition(builder.add(LIT));
     }
 
-//    @Override
-//    public Class<SteamEngineTileEntity> getTileEntityClass() {
-//        return SteamEngineTileEntity.class;
-//    }
-//
-//    @Override
-//    public BlockEntityType<? extends SteamEngineTileEntity> getTileEntityType() {
-//        return SPTiles.BRONZE_STEAM_ENGINE.get();
-//    }
+    // @Override
+    // public Class<SteamEngineTileEntity> getTileEntityClass() {
+    // return SteamEngineTileEntity.class;
+    // }
+    //
+    // @Override
+    // public BlockEntityType<? extends SteamEngineTileEntity> getTileEntityType() {
+    // return SPTiles.BRONZE_STEAM_ENGINE.get();
+    // }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context)
+    {
         return AllShapes.FURNACE_ENGINE.get(state.getValue(FACING));
     }
 
     @Nullable
     @Override
-    public PartialModel getFrameModel() {
+    public PartialModel getFrameModel()
+    {
         return OldBlockPartials.FURNACE_GENERATOR_FRAME;
     }
 
     @Override
-    protected boolean isValidBaseBlock(BlockState baseBlock, BlockGetter world, BlockPos pos) {
+    protected boolean isValidBaseBlock(BlockState baseBlock, BlockGetter world, BlockPos pos)
+    {
         return true;
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult blockRayTraceResult) {
-        if (player.getItemInHand(hand).getItem() == SPItems.PRESSURIZED_STEAM_CONTAINER.get()) {
+    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult blockRayTraceResult)
+    {
+        if (player.getItemInHand(hand).getItem() == SPItems.PRESSURIZED_STEAM_CONTAINER.get())
+        {
             BlockEntity te = world.getBlockEntity(pos);
-            if (te instanceof SteamEngineTileEntity) {
+            if (te instanceof SteamEngineTileEntity)
+            {
                 SteamEngineTileEntity steamEngine = (SteamEngineTileEntity) te;
                 IFluidHandler cap = steamEngine.getCapability(ForgeCapabilities.FLUID_HANDLER).resolve().get();
                 cap.fill(new FluidStack(SPFluids.STEAM.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
                 player.getItemInHand(hand).shrink(1);
-                ItemStack ret=new ItemStack(SPItems.PRESSURIZED_GAS_CONTAINER.get());
-                if(!player.addItem(ret))
-                	world.addFreshEntity(new ItemEntity(world, pos.getX(),pos.getY(),pos.getZ(),ret));
+                ItemStack ret = new ItemStack(SPItems.PRESSURIZED_GAS_CONTAINER.get());
+                if (!player.addItem(ret))
+                    world.addFreshEntity(new ItemEntity(world, pos.getX(), pos.getY(), pos.getZ(), ret));
                 return InteractionResult.SUCCESS;
             }
-			return InteractionResult.PASS;
+            return InteractionResult.PASS;
         }
         return state.use(world, player, hand, blockRayTraceResult);
     }

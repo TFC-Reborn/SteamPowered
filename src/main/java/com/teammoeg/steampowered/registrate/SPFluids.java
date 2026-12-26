@@ -1,10 +1,13 @@
 package com.teammoeg.steampowered.registrate;
 
+import static com.teammoeg.steampowered.SteamPowered.REGISTRATE;
+
 import com.simibubi.create.AllFluids;
 import com.simibubi.create.AllTags;
 import com.teammoeg.steampowered.SPTags;
 import com.tterrag.registrate.builders.FluidBuilder;
 import com.tterrag.registrate.util.entry.FluidEntry;
+import java.util.function.Supplier;
 import net.createmod.catnip.theme.Color;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -14,38 +17,30 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.ForgeRegistries;
-
 import org.joml.Vector3f;
 
-import java.util.function.Supplier;
-
-import static com.teammoeg.steampowered.SteamPowered.REGISTRATE;
-
-public class SPFluids {
-    static {
+public class SPFluids
+{
+    static
+    {
         REGISTRATE.setCreativeTab(SPTabs.SP_BASE_TAB);
     }
 
     public static final FluidEntry<ForgeFlowingFluid.Flowing> STEAM = REGISTRATE
-            .standardFluid("steam", SPFluids.SolidRenderedPlaceableFluidType.create(0xDEDEDE, () -> 1f / 8f))
-            .lang("Steam")
-            .properties(b -> b.density(-10).viscosity(1).temperature(473).canPushEntity(false)
-                    .canConvertToSource(false).canDrown(true))
-            .fluidProperties(b -> b.slopeFindDistance(3).explosionResistance(100F))
-            .tag(SPTags.STEAM)
-            .source(ForgeFlowingFluid.Source::new)
-            .bucket()
-            .tag(TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), AllTags.NameSpace.FORGE.id("buckets/steam")))
-            .build()
-            .register();
+            .standardFluid("steam", SPFluids.SolidRenderedPlaceableFluidType.create(0xDEDEDE, () -> 1f / 8f)).lang("Steam")
+            .properties(b -> b.density(-10).viscosity(1).temperature(473).canPushEntity(false).canConvertToSource(false).canDrown(true))
+            .fluidProperties(b -> b.slopeFindDistance(3).explosionResistance(100F)).tag(SPTags.STEAM).source(ForgeFlowingFluid.Source::new).bucket()
+            .tag(TagKey.create(ForgeRegistries.ITEMS.getRegistryKey(), AllTags.NameSpace.FORGE.id("buckets/steam"))).build().register();
 
     // From Create's AllFluids.java
-    private static class SolidRenderedPlaceableFluidType extends AllFluids.TintedFluidType {
+    private static class SolidRenderedPlaceableFluidType extends AllFluids.TintedFluidType
+    {
 
         private Vector3f fogColor;
         private Supplier<Float> fogDistance;
 
-        public static FluidBuilder.FluidTypeFactory create(int fogColor, Supplier<Float> fogDistance) {
+        public static FluidBuilder.FluidTypeFactory create(int fogColor, Supplier<Float> fogDistance)
+        {
             return (p, s, f) -> {
                 SPFluids.SolidRenderedPlaceableFluidType fluidType = new SPFluids.SolidRenderedPlaceableFluidType(p, s, f);
                 fluidType.fogColor = new Color(fogColor, false).asVectorF();
@@ -54,13 +49,14 @@ public class SPFluids {
             };
         }
 
-        private SolidRenderedPlaceableFluidType(Properties properties, ResourceLocation stillTexture,
-                                                ResourceLocation flowingTexture) {
+        private SolidRenderedPlaceableFluidType(Properties properties, ResourceLocation stillTexture, ResourceLocation flowingTexture)
+        {
             super(properties, stillTexture, flowingTexture);
         }
 
         @Override
-        protected int getTintColor(FluidStack stack) {
+        protected int getTintColor(FluidStack stack)
+        {
             return NO_TINT;
         }
 
@@ -70,22 +66,26 @@ public class SPFluids {
          * render layer)
          */
         @Override
-        public int getTintColor(FluidState state, BlockAndTintGetter world, BlockPos pos) {
+        public int getTintColor(FluidState state, BlockAndTintGetter world, BlockPos pos)
+        {
             return 0x00ffffff;
         }
 
         @Override
-        protected Vector3f getCustomFogColor() {
+        protected Vector3f getCustomFogColor()
+        {
             return fogColor;
         }
 
         @Override
-        protected float getFogDistanceModifier() {
+        protected float getFogDistanceModifier()
+        {
             return fogDistance.get();
         }
 
     }
 
-    public static void register() {
+    public static void register()
+    {
     }
 }

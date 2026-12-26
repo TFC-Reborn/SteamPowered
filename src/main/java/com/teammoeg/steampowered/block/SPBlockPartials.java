@@ -3,7 +3,8 @@ package com.teammoeg.steampowered.block;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.resources.ResourceLocation;
 
-public class SPBlockPartials {
+public class SPBlockPartials
+{
     public static final PartialModel BRONZE_FLYWHEEL = get("bronze_flywheel/wheel");
     public static final PartialModel BRONZE_FLYWHEEL_UPPER_ROTATING = get("bronze_flywheel/upper_rotating_connector");
     public static final PartialModel BRONZE_FLYWHEEL_LOWER_ROTATING = get("bronze_flywheel/lower_rotating_connector");
@@ -32,10 +33,12 @@ public class SPBlockPartials {
 
     public static final PartialModel FURNACE_GENERATOR_FRAME = get("furnace_engine/frame");
 
-    private static PartialModel get(String path) {
+    private static PartialModel get(String path)
+    {
         return PartialModel.of(ResourceLocation.fromNamespaceAndPath("steampowered", "block/" + path));
     }
 
-    public static void clientInit() {
+    public static void clientInit()
+    {
     }
 }

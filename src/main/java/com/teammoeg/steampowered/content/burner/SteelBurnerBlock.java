@@ -6,28 +6,34 @@ import com.teammoeg.steampowered.registrate.SPBlockEntities;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
-public class SteelBurnerBlock extends BurnerBlock implements IBE<SteelBurnerBlockEntity> {
-    public SteelBurnerBlock(Properties properties) {
+public class SteelBurnerBlock extends BurnerBlock implements IBE<SteelBurnerBlockEntity>
+{
+    public SteelBurnerBlock(Properties properties)
+    {
         super(properties);
     }
 
-	@Override
-	public int getHuProduce() {
-		return SPConfig.COMMON.steelBurnerHU.get();
-	}
+    @Override
+    public int getHuProduce()
+    {
+        return SPConfig.COMMON.steelBurnerHU.get();
+    }
 
-	@Override
-	public double getEfficiency() {
-		return SPConfig.COMMON.steelBurnerEfficiency.get();
-	}
+    @Override
+    public double getEfficiency()
+    {
+        return SPConfig.COMMON.steelBurnerEfficiency.get();
+    }
 
-	@Override
-	public Class<SteelBurnerBlockEntity> getBlockEntityClass() {
-		return SteelBurnerBlockEntity.class;
-	}
+    @Override
+    public Class<SteelBurnerBlockEntity> getBlockEntityClass()
+    {
+        return SteelBurnerBlockEntity.class;
+    }
 
-	@Override
-	public BlockEntityType<? extends SteelBurnerBlockEntity> getBlockEntityType() {
-		return SPBlockEntities.STEEL_BURNER.get();
-	}
+    @Override
+    public BlockEntityType<? extends SteelBurnerBlockEntity> getBlockEntityType()
+    {
+        return SPBlockEntities.STEEL_BURNER.get();
+    }
 }
