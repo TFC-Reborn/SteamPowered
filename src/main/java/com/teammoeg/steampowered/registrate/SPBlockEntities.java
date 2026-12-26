@@ -3,7 +3,6 @@ package com.teammoeg.steampowered.registrate;
 import static com.teammoeg.steampowered.SteamPowered.REGISTRATE;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
-import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.teammoeg.steampowered.client.instance.BrassFlywheelInstance;
 import com.teammoeg.steampowered.client.instance.BronzeFlywheelInstance;
 import com.teammoeg.steampowered.client.instance.CastIronFlywheelInstance;
@@ -20,6 +19,7 @@ import com.teammoeg.steampowered.content.burner.BronzeBurnerBlockEntity;
 import com.teammoeg.steampowered.content.burner.CastIronBurnerBlockEntity;
 import com.teammoeg.steampowered.content.burner.SteelBurnerBlockEntity;
 import com.teammoeg.steampowered.content.cogwheel.MetalCogwheelBlockEntity;
+import com.teammoeg.steampowered.content.cogwheel.MetalCogwheelVisual;
 import com.teammoeg.steampowered.content.engine.BronzeSteamEngineTileEntity;
 import com.teammoeg.steampowered.content.engine.CastIronSteamEngineTileEntity;
 import com.teammoeg.steampowered.content.engine.FurnaceEngineTileEntity;
@@ -67,7 +67,7 @@ public class SPBlockEntities
             .visual(() -> OldEngineInstance::new, false).validBlocks(SPBlocks.FURNACE_ENGINE).renderer(() -> OldEngineRenderer::new).register();
 
     public static final BlockEntityEntry<MetalCogwheelBlockEntity> METAL_COGWHEEL = REGISTRATE.blockEntity("metal_cogwheel", MetalCogwheelBlockEntity::new)
-            .visual(() -> SingleAxisRotatingVisual::shaft).validBlocks(SPBlocks.STEEL_COGWHEEL, SPBlocks.STEEL_LARGE_COGWHEEL, SPBlocks.CAST_IRON_COGWHEEL,
+            .visual(() -> MetalCogwheelVisual::create).validBlocks(SPBlocks.STEEL_COGWHEEL, SPBlocks.STEEL_LARGE_COGWHEEL, SPBlocks.CAST_IRON_COGWHEEL,
                     SPBlocks.CAST_IRON_LARGE_COGWHEEL, SPBlocks.BRONZE_COGWHEEL, SPBlocks.BRONZE_LARGE_COGWHEEL)
             .renderer(() -> KineticBlockEntityRenderer::new).register();
 
